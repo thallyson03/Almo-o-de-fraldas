@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teste - Sistema de Tamanhos de Fraldas</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .test-section {
+            margin-bottom: 30px;
+            padding: 20px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+        }
+        .test-section h3 {
+            color: #8b5cf6;
+            margin-top: 0;
+        }
+        .url-test {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 10px 0;
+            border-left: 4px solid #8b5cf6;
+        }
+        .url-test a {
+            color: #8b5cf6;
+            text-decoration: none;
+            font-weight: bold;
+        }
+        .url-test a:hover {
+            text-decoration: underline;
+        }
+        .description {
+            color: #666;
+            font-size: 14px;
+            margin-top: 5px;
+        }
+        .success {
+            background: #d1fae5;
+            color: #065f46;
+            padding: 10px;
+            border-radius: 5px;
+            margin: 10px 0;
+        }
+        .info {
+            background: #dbeafe;
+            color: #1e40af;
+            padding: 10px;
+            border-radius: 5px;
+            margin: 10px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🧪 Teste - Sistema de Tamanhos de Fraldas</h1>
+        <p>Este arquivo testa o novo sistema de sugestões baseado em tamanhos de fraldas em vez de tipos de convidados.</p>
+
+        <div class="success">
+            ✅ <strong>Sistema Atualizado!</strong> O sistema agora usa tamanhos de fraldas (RN, P, M, G, GG) em vez de tipos de convidados.
+        </div>
+
+        <div class="test-section">
+            <h3>👶 Teste de URLs por Tamanho</h3>
+            
+            <div class="url-test">
+                <a href="index.htm?size=RN&name=Maria" target="_blank">
+                    index.htm?size=RN&name=Maria
+                </a>
+                <div class="description">Fraldas RN (Recém-Nascido) - Para Maria</div>
+            </div>
+
+            <div class="url-test">
+                <a href="index.htm?size=P&name=João" target="_blank">
+                    index.htm?size=P&name=João
+                </a>
+                <div class="description">Fraldas P (Pequeno) - Para João</div>
+            </div>
+
+            <div class="url-test">
+                <a href="index.htm?size=M&name=Ana" target="_blank">
+                    index.htm?size=M&name=Ana
+                </a>
+                <div class="description">Fraldas M (Médio) - O mais versátil! - Para Ana</div>
+            </div>
+
+            <div class="url-test">
+                <a href="index.htm?size=G&name=Carlos" target="_blank">
+                    index.htm?size=G&name=Carlos
+                </a>
+                <div class="description">Fraldas G (Grande) - Para Carlos</div>
+            </div>
+
+            <div class="url-test">
+                <a href="index.htm?size=GG&name=Lucia" target="_blank">
+                    index.htm?size=GG&name=Lucia
+                </a>
+                <div class="description">Fraldas GG (Extra Grande) - Para Lucia</div>
+            </div>
+
+            <div class="url-test">
+                <a href="index.htm?size=default&name=Família%20Silva" target="_blank">
+                    index.htm?size=default&name=Família Silva
+                </a>
+                <div class="description">Sugestões Gerais - Para Família Silva</div>
+            </div>
+
+            <div class="url-test">
+                <a href="index.htm" target="_blank">
+                    index.htm
+                </a>
+                <div class="description">Convite Geral (sem parâmetros)</div>
+            </div>
+        </div>
+
+        <div class="test-section">
+            <h3>🎯 O que Testar</h3>
+            
+            <div class="info">
+                <strong>Para cada URL acima, verifique:</strong>
+                <ul>
+                    <li>✅ O título do modal mostra o tamanho correto</li>
+                    <li>✅ As sugestões são específicas para o tamanho</li>
+                    <li>✅ O nome do convidado aparece no título (quando fornecido)</li>
+                    <li>✅ As sugestões incluem marcas variadas (Huggies, Pampers, Monica, Pom Pom)</li>
+                    <li>✅ Há opções de kits para cada tamanho</li>
+                    <li>✅ <strong>NÃO há informações de preços e quantidades</strong> (removidas conforme solicitado)</li>
+                    <li>✅ <strong>NÃO há seção "📏 Tamanhos de Fraldas"</strong> (removida conforme solicitado)</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="test-section">
+            <h3>📋 Checklist de Funcionalidades</h3>
+            
+            <div class="info">
+                <strong>Funcionalidades que devem funcionar:</strong>
+                <ul>
+                    <li>✅ Modal de sugestões de fraldas abre corretamente</li>
+                    <li>✅ Sugestões são carregadas baseadas no parâmetro 'size'</li>
+                    <li>✅ Nome do convidado aparece no título quando fornecido</li>
+                    <li>✅ Modal de confirmação de presença funciona</li>
+                    <li>✅ Após confirmação, sugestões específicas do tamanho aparecem</li>
+                    <li>✅ Sistema de tamanhos rápidos funciona</li>
+                    <li>✅ Links de navegação entre tamanhos funcionam</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="test-section">
+            <h3>🔧 Melhorias Implementadas</h3>
+            
+            <div class="success">
+                <strong>O que foi melhorado:</strong>
+                <ul>
+                    <li>✅ Sistema agora usa tamanhos de fraldas em vez de tipos de convidados</li>
+                    <li>✅ Mais marcas adicionadas (Pom Pom)</li>
+                    <li>✅ Kits específicos para cada tamanho</li>
+                    <li>✅ Descrições mais detalhadas dos produtos</li>
+                    <li>✅ Sistema de sugestões pós-confirmação integrado</li>
+                    <li>✅ Títulos personalizados por tamanho e nome</li>
+                    <li>✅ <strong>Seção "📏 Tamanhos de Fraldas" removida</strong></li>
+                    <li>✅ <strong>Informações de preços e quantidades removidas</strong></li>
+                    <li>✅ Interface mais limpa e focada</li>
+                    <li>✅ Documentação atualizada</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="test-section">
+            <h3>📱 Como Usar o Sistema</h3>
+            
+            <div class="info">
+                <strong>Para enviar convites:</strong>
+                <ol>
+                    <li>Escolha o tamanho de fralda mais adequado para cada convidado</li>
+                    <li>Use a URL: <code>index.htm?size=TAMANHO&name=NOME</code></li>
+                    <li>Envie via WhatsApp, email ou SMS</li>
+                    <li>Cada convidado verá sugestões específicas do tamanho escolhido</li>
+                    <li>Monitore as confirmações no Google Sheets</li>
+                </ol>
+            </div>
+        </div>
+
+        <div class="test-section">
+            <h3>🎯 Estratégia de Distribuição</h3>
+            
+            <div class="info">
+                <strong>Sugestões de distribuição por tamanho:</strong>
+                <ul>
+                    <li><strong>RN:</strong> Avós, padrinhos (primeiros meses)</li>
+                    <li><strong>P:</strong> Tios, primos (crescimento inicial)</li>
+                    <li><strong>M:</strong> Qualquer convidado (mais versátil)</li>
+                    <li><strong>G:</strong> Amigos experientes (bebês ativos)</li>
+                    <li><strong>GG:</strong> Quem quer presentear para o futuro</li>
+                    <li><strong>Default:</strong> Para quem não tem certeza do tamanho</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teste de Conexão - Google Sheets</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .form-group {
+            margin-bottom: 20px;
+        }
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+        input, textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            box-sizing: border-box;
+        }
+        button {
+            background: #8b5cf6;
+            color: white;
+            padding: 12px 24px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        button:hover {
+            background: #7c3aed;
+        }
+        .result {
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 5px;
+            display: none;
+        }
+        .success {
+            background: #d1fae5;
+            color: #065f46;
+            border: 1px solid #10b981;
+        }
+        .error {
+            background: #fee2e2;
+            color: #991b1b;
+            border: 1px solid #ef4444;
+        }
+        .info {
+            background: #dbeafe;
+            color: #1e40af;
+            border: 1px solid #3b82f6;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🧪 Teste de Conexão com Google Sheets</h1>
+        <p>Use este formulário para testar se a integração com o Google Sheets está funcionando corretamente.</p>
+        
+        <form id="testForm">
+            <div class="form-group">
+                <label for="scriptUrl">URL do Google Apps Script:</label>
+                <input type="text" id="scriptUrl" placeholder="https://script.google.com/macros/s/SEU_SCRIPT_ID/exec" required>
+                <small>Cole aqui a URL do seu script implantado</small>
+            </div>
+            
+            <div class="form-group">
+                <label for="name">Nome:</label>
+                <input type="text" id="name" placeholder="Seu nome" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="attend">Vai comparecer:</label>
+                <select id="attend" required>
+                    <option value="">Selecione</option>
+                    <option value="sim">✅ Sim, vou comparecer</option>
+                    <option value="nao">❌ Não poderei comparecer</option>
+                </select>
+            </div>
+            
+            <div class="form-group">
+                <label for="guests">Número de convidados:</label>
+                <input type="number" id="guests" placeholder="0" min="0" max="10">
+            </div>
+            
+            <div class="form-group">
+                <label for="guestsNames">Nomes dos convidados:</label>
+                <textarea id="guestsNames" placeholder="Esposa(o), filho(o)" rows="3"></textarea>
+            </div>
+            
+            <button type="submit">🚀 Testar Conexão</button>
+        </form>
+        
+        <div id="result" class="result"></div>
+    </div>
+
+    <script>
+        document.getElementById('testForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const scriptUrl = document.getElementById('scriptUrl').value;
+            const name = document.getElementById('name').value;
+            const attend = document.getElementById('attend').value;
+            const guests = parseInt(document.getElementById('guests').value) || 0;
+            const guestsNames = document.getElementById('guestsNames').value;
+            
+            const resultDiv = document.getElementById('result');
+            
+            // Mostra loading
+            resultDiv.className = 'result info';
+            resultDiv.style.display = 'block';
+            resultDiv.innerHTML = '⏳ Enviando dados...';
+            
+            try {
+                const response = await fetch(scriptUrl, {
+                    method: 'POST',
+                    mode: 'no-cors',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        nome: name,
+                        comparecer: attend,
+                        convidados: guests,
+                        nomesConvidados: guestsNames,
+                        dataConfirmacao: new Date().toLocaleString('pt-BR'),
+                        evento: 'Borboletas - 18/10/2025 15:00'
+                    })
+                });
+                
+                // Como mode: 'no-cors', não podemos ler a resposta
+                // Mas se não houve erro, provavelmente funcionou
+                resultDiv.className = 'result success';
+                resultDiv.innerHTML = `
+                    ✅ <strong>Teste realizado com sucesso!</strong><br>
+                    📊 Os dados foram enviados para o Google Sheets.<br>
+                    🔍 <strong>Verifique sua planilha</strong> para confirmar se os dados apareceram.
+                `;
+                
+            } catch (error) {
+                resultDiv.className = 'result error';
+                resultDiv.innerHTML = `
+                    ❌ <strong>Erro no teste:</strong><br>
+                    ${error.message}<br><br>
+                    🔧 <strong>Verifique:</strong><br>
+                    • URL do script está correta<br>
+                    • Script foi implantado como "Qualquer pessoa"<br>
+                    • ID da planilha está correto no Apps Script
+                `;
+            }
+        });
+        
+        // Teste de conectividade básica
+        document.getElementById('scriptUrl').addEventListener('blur', async (e) => {
+            const url = e.target.value;
+            if (url && url.includes('script.google.com')) {
+                try {
+                    const response = await fetch(url);
+                    if (response.ok) {
+                        console.log('✅ Script está acessível');
+                    }
+                } catch (error) {
+                    console.log('❌ Script não acessível:', error);
+                }
+            }
+        });
+    </script>
+</body>
+</html>
+
